@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Todo Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="layout">
+    <!-- ===== 사이드바 ===== -->
+    <aside class="sidebar">
+      <div class="sidebar__logo">✓</div>
+      <nav class="sidebar__nav" id="sidebarNav">
+        <button class="nav-item is-active" data-category="all" title="전체">
+          <span class="nav-item__icon">▦</span>
+          <span class="nav-item__label">전체</span>
+        </button>
+        <button class="nav-item" data-category="업무" title="업무">
+          <span class="nav-item__icon">💼</span>
+          <span class="nav-item__label">업무</span>
+        </button>
+        <button class="nav-item" data-category="개인" title="개인">
+          <span class="nav-item__icon">🏠</span>
+          <span class="nav-item__label">개인</span>
+        </button>
+        <button class="nav-item" data-category="공부" title="공부">
+          <span class="nav-item__icon">📚</span>
+          <span class="nav-item__label">공부</span>
+        </button>
+      </nav>
+    </aside>
+
+    <!-- ===== 메인 ===== -->
+    <main class="main">
+      <!-- 상단 헤더 + 요약 -->
+      <header class="topbar">
+        <div class="topbar__title">
+          <h1 id="boardTitle">전체 할 일</h1>
+          <span class="topbar__date" id="todayDate"></span>
+        </div>
+        <div class="summary" id="summary">
+          <div class="summary-card">
+            <span class="summary-card__icon">📋</span>
+            <div>
+              <strong id="statTotal">0</strong>
+              <small>전체</small>
+            </div>
+          </div>
+          <div class="summary-card">
+            <span class="summary-card__icon">⏳</span>
+            <div>
+              <strong id="statActive">0</strong>
+              <small>진행 중</small>
+            </div>
+          </div>
+          <div class="summary-card">
+            <span class="summary-card__icon">✅</span>
+            <div>
+              <strong id="statDone">0</strong>
+              <small>완료</small>
+            </div>
+          </div>
+          <div class="summary-card summary-card--rate">
+            <div class="ring" id="ring">
+              <span id="statRate">0%</span>
+            </div>
+            <small>완료율</small>
+          </div>
+        </div>
+      </header>
+
+      <!-- 입력 영역 -->
+      <form class="composer" id="todoForm">
+        <input
+          type="text"
+          id="todoInput"
+          class="composer__text"
+          placeholder="새 할 일을 입력하세요"
+          autocomplete="off"
+          maxlength="100"
+        />
+        <select id="categorySelect" class="composer__select">
+          <option value="업무">업무</option>
+          <option value="개인">개인</option>
+          <option value="공부">공부</option>
+        </select>
+        <input type="date" id="dueInput" class="composer__date" title="마감일" />
+        <button type="submit" class="composer__add">+ 추가</button>
+      </form>
+
+      <!-- 툴바: 검색 + 필터 + 일괄 삭제 -->
+      <div class="toolbar">
+        <div class="search">
+          <span class="search__icon">🔍</span>
+          <input
+            type="search"
+            id="searchInput"
+            class="search__input"
+            placeholder="검색"
+            autocomplete="off"
+          />
+        </div>
+        <div class="filters" id="filters">
+          <button class="filter-btn is-active" data-filter="all">전체</button>
+          <button class="filter-btn" data-filter="active">진행 중</button>
+          <button class="filter-btn" data-filter="completed">완료</button>
+        </div>
+        <button class="clear-done" id="clearDone">완료 항목 비우기</button>
+      </div>
+
+      <!-- 목록 (표 형태) -->
+      <section class="table">
+        <div class="table__head">
+          <span class="col-check"></span>
+          <span class="col-title">제목</span>
+          <span class="col-cat">카테고리</span>
+          <span class="col-due">마감일</span>
+          <span class="col-actions">관리</span>
+        </div>
+        <ul class="table__body" id="todoList"></ul>
+        <p class="empty" id="emptyMessage" hidden>표시할 할 일이 없습니다.</p>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

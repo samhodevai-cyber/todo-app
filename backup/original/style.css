@@ -1,0 +1,269 @@
+/* ===== 기본 리셋 & 변수 ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --bg: #f4f5f7;
+  --card: #ffffff;
+  --text: #2d3142;
+  --muted: #8a8f9c;
+  --border: #e6e8ec;
+  --primary: #4f8cff;
+  --primary-dark: #3b73d6;
+  --done: #b6bcc7;
+
+  /* 카테고리 색상 */
+  --cat-업무: #4f8cff;
+  --cat-개인: #ff8a5c;
+  --cat-공부: #4fc08d;
+
+  --radius: 12px;
+  --shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+}
+
+body {
+  font-family: "Segoe UI", "Malgun Gothic", system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+  padding: 24px 16px;
+}
+
+/* ===== 앱 컨테이너 ===== */
+.app {
+  max-width: 600px;
+  margin: 0 auto;
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 24px;
+}
+
+/* ===== 헤더 ===== */
+.header h1 {
+  font-size: 1.6rem;
+  margin-bottom: 16px;
+}
+
+.progress {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.progress-bar {
+  flex: 1;
+  height: 10px;
+  background: var(--border);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.progress-bar__fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--primary), var(--cat-공부));
+  border-radius: 999px;
+  transition: width 0.3s ease;
+}
+
+.progress-text {
+  font-size: 0.85rem;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+/* ===== 입력 영역 ===== */
+.input-area {
+  display: flex;
+  gap: 8px;
+  margin: 20px 0 16px;
+}
+
+.input-area__text {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 0.95rem;
+}
+
+.input-area__select {
+  padding: 10px 8px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 0.9rem;
+  background: var(--card);
+  cursor: pointer;
+}
+
+.input-area__text:focus,
+.input-area__select:focus {
+  outline: none;
+  border-color: var(--primary);
+}
+
+.input-area__add {
+  padding: 10px 16px;
+  border: none;
+  border-radius: 8px;
+  background: var(--primary);
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.input-area__add:hover {
+  background: var(--primary-dark);
+}
+
+/* ===== 필터 탭 ===== */
+.filters {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.filter-btn {
+  flex: 1;
+  padding: 8px 0;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--card);
+  color: var(--muted);
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.filter-btn:hover {
+  border-color: var(--primary);
+}
+
+.filter-btn.is-active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+  font-weight: 600;
+}
+
+/* ===== 할 일 목록 ===== */
+.todo-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.todo-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  transition: background 0.15s;
+}
+
+.todo-item:hover {
+  background: #fafbfc;
+}
+
+.todo-item__check {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  cursor: pointer;
+  accent-color: var(--primary);
+}
+
+.todo-item__category {
+  flex-shrink: 0;
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 999px;
+  color: #fff;
+}
+
+.todo-item__category[data-cat="업무"] { background: var(--cat-업무); }
+.todo-item__category[data-cat="개인"] { background: var(--cat-개인); }
+.todo-item__category[data-cat="공부"] { background: var(--cat-공부); }
+
+.todo-item__text {
+  flex: 1;
+  min-width: 0;
+  word-break: break-word;
+}
+
+.todo-item.is-done .todo-item__text {
+  text-decoration: line-through;
+  color: var(--done);
+}
+
+.todo-item__actions {
+  display: flex;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.icon-btn {
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.85rem;
+  cursor: pointer;
+  padding: 4px 6px;
+  border-radius: 6px;
+  transition: all 0.15s;
+}
+
+.icon-btn:hover {
+  background: var(--border);
+  color: var(--text);
+}
+
+.icon-btn--delete:hover {
+  background: #ffe0e0;
+  color: #e25555;
+}
+
+/* ===== 빈 상태 ===== */
+.empty {
+  text-align: center;
+  color: var(--muted);
+  padding: 24px 0;
+  font-size: 0.9rem;
+}
+
+/* ===== 반응형 ===== */
+@media (max-width: 480px) {
+  body {
+    padding: 12px 8px;
+  }
+
+  .app {
+    padding: 16px;
+  }
+
+  .input-area {
+    flex-wrap: wrap;
+  }
+
+  .input-area__text {
+    flex: 1 1 100%;
+  }
+
+  .input-area__select {
+    flex: 1;
+  }
+
+  .header h1 {
+    font-size: 1.4rem;
+  }
+}

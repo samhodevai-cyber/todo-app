@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>나의 할 일</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <!-- 헤더: 제목 + 완료율 -->
+    <header class="header">
+      <h1>나의 할 일</h1>
+      <div class="progress">
+        <div class="progress-bar">
+          <div class="progress-bar__fill" id="progressFill"></div>
+        </div>
+        <span class="progress-text" id="progressText">0/0 완료 · 0%</span>
+      </div>
+    </header>
+
+    <!-- 입력 영역 -->
+    <form class="input-area" id="todoForm">
+      <input
+        type="text"
+        id="todoInput"
+        class="input-area__text"
+        placeholder="할 일을 입력하세요"
+        autocomplete="off"
+        maxlength="100"
+      />
+      <select id="categorySelect" class="input-area__select">
+        <option value="업무">업무</option>
+        <option value="개인">개인</option>
+        <option value="공부">공부</option>
+      </select>
+      <button type="submit" class="input-area__add">추가</button>
+    </form>
+
+    <!-- 필터 탭 -->
+    <nav class="filters" id="filters">
+      <button class="filter-btn is-active" data-filter="all">전체</button>
+      <button class="filter-btn" data-filter="active">진행 중</button>
+      <button class="filter-btn" data-filter="completed">완료</button>
+    </nav>
+
+    <!-- 할 일 목록 -->
+    <ul class="todo-list" id="todoList"></ul>
+
+    <!-- 빈 상태 메시지 -->
+    <p class="empty" id="emptyMessage" hidden>표시할 할 일이 없습니다.</p>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
